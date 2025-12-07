@@ -25,3 +25,5 @@
     dest: /etc/vector/vector.yml
     mode: '0644'
   notify: Restart Vector service
+
+  

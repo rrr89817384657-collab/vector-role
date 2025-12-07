@@ -1,0 +1,28 @@
+---
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Check Vector version
+      ansible.builtin.command: vector --version
+      register: vector_check
+      changed_when: false
+    
+    - name: Assert Vector installed
+      ansible.builtin.assert:
+        that: vector_check.rc == 0
+        msg: "Vector not installed or not working"
+    
+    - name: Check Vector config exists
+      ansible.builtin.stat:
+        path: /etc/vector/vector.yml
+      register: config_check
+      changed_when: false
+    
+    - name: Assert config exists
+      ansible.builtin.assert:
+        that: config_check.stat.exists
+        msg: "Vector config not found"
+    
+    - name: All checks passed
+      ansible.builtin.debug:
+        msg: "Vector {{ vector_check.stdout }}"

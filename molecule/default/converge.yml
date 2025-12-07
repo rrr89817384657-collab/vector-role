@@ -1,0 +1,18 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Install Python, SSL certificates and sudo
+      ansible.builtin.raw: |
+        apt-get update
+        apt-get install -y python3 ca-certificates curl sudo
+        update-ca-certificates
+      changed_when: false
+    
+    - name: Enable fact gathering after Python is installed
+      ansible.builtin.setup:
+    
+    - name: Include vector-role
+      ansible.builtin.include_role:
+        name: vector-role

@@ -1,6 +1,5 @@
 ---
-- name: Restart Vector service
-  become: true
-  ansible.builtin.systemd:
-    name: vector
-    state: restarted
+- name: "Restart Vector Service"
+  set_fact:
+    vector_needs_restart: true
+  listen: 'Restart Vector service'
